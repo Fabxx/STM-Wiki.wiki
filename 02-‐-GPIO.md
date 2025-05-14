@@ -1,8 +1,11 @@
-# Registri General Purpose
+# Introduzione
 
 
 
-# Inizializzazione Registri
+## Configurazione Clock
 
 
-# Configurazione pin
+## Configurazione pin
+
+
+## Configurazione registri
