@@ -118,10 +118,10 @@ Sposto i bit di 4 posizioni partendo da destra verso l'LSB, poi testo quei bit c
 
 - L'architettura `ARM Cortex-M` ha un ordinamento dei bit disposto in questo modo:
 
-  - Il **Bit meno significativo** (LSB) parte da destra
-  - Il **Bit più significativo**  (MSB) parte da sinistra.
+  - Il **Byte meno significativo** (LSB) parte da destra
+  - Il **Byte più significativo**  (MSB) parte da sinistra.
 
-- Nelle architetture LE come ad esempio `x86-64` o `x86`, l'ordinamento dei bit è l'esatto opposto.
+- Nelle architetture LE come ad esempio `x86-64` o `x86`, l'ordinamento dei byte è l'esatto opposto.
 
   - Questo influenza le operazioni di **bit shifting**, le operazioni descritte diventano al contrario.
 
@@ -129,3 +129,5 @@ Sposto i bit di 4 posizioni partendo da destra verso l'LSB, poi testo quei bit c
 
 
 NOTA: Non confondere il **numero** del bit con il **valore** contenuto nel bit, i quadrati blu rappresentano il valore, ma a noi interessa la sequenza numerica dei bit.
+
+Tuttavia, durante le operazioni non dobbiamo preoccuparci del valore di per se ma dell'orientamento impostato delle operazioni di shifting.
