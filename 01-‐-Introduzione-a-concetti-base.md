@@ -124,3 +124,5 @@ Sposto i bit di 4 posizioni partendo da destra verso l'LSB, poi testo quei bit c
 - Nelle architetture LE come ad esempio `x86-64` o `x86`, l'ordinamento dei bit è l'esatto opposto.
 
   - Questo influenza le operazioni di **bit shifting**, le operazioni descritte diventano al contrario.
+
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/BE vs LE.png?raw=true" alt="BELE" width="500" height="200"/><br>
