@@ -127,6 +127,9 @@ Esempio:
 Sposto i bit di 4 posizioni partendo da destra verso l'LSB, poi testo quei bit con una bitmask che corrisponda esattamente ai bit da preservare.
 
 
+Per farla breve, nelle oprazioni di shifting inseriamo degli 0 per spostare i bit a cascata, in modo da impostare, pulire o cambiare i bit.
+
+
 # Big-Endian vs Little-Endian
 
 - L'architettura `ARM Cortex-M` ha un ordinamento dei bit disposto in questo modo:
