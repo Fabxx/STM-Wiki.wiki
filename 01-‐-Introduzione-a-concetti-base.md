@@ -49,6 +49,8 @@ Per testare i bit interessati, si scrive una bitmask che corrisponda alla sequen
   - a & ~b = `1111 & 1110` = `1110`
 
 
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/AND table.png?raw=true" alt="and table" width="500" height="300"/><br>
+
 ## Bitwise OR (|)
 
 Dati due set di bit, l’operazione ritorna 1 se almeno un bit è 1:
@@ -60,7 +62,7 @@ Dati due set di bit, l’operazione ritorna 1 se almeno un bit è 1:
 
 Viene usata per impostare i bit nei registri a `1`.
 
-
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/OR table.png?raw=true" alt="or table" width="500" height="300"/><br>
 
 ## Bitwise XOR (^)
 
@@ -73,6 +75,14 @@ Dati due set di bit, l’operazione ritorna 1 se entrambi i bit sono diversi:
 
 Viene usata per cambiare lo stato di un bit, come un pulsante che mantiene il suo stato quando cliccato.
 
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/XOR table.png?raw=true" alt="xor table" width="500" height="300"/><br>
+
+
+## Bitwise NOT (~)
+
+Effettua una negazione dei bit, inverendone lo stato.
+
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/NOT table.png?raw=true" alt="not table" width="500" height="300"/><br>
 
 
 ## Bitwise LEFT SHIFT (<<)
@@ -98,6 +108,9 @@ Esempio:
   - `B << 2` ha generato una sequenza binaria di tipo `0100` ovvero `4`. 
   -  `A` ha effettuato l'OR con la sequenza binaria generata dall'altro shift.
 
+
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/Left-Shift.png?raw=true" alt="LShift" width="600" height="300"/><br>
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/Left Shift.png?raw=true" alt="L-Shift" width="200" height="50"/><br>
 
 ## Bitwise RIGHT SHIFT (>>)
 
