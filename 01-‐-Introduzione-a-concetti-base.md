@@ -126,3 +126,6 @@ Sposto i bit di 4 posizioni partendo da destra verso l'LSB, poi testo quei bit c
   - Questo influenza le operazioni di **bit shifting**, le operazioni descritte diventano al contrario.
 
 <img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/BE vs LE.png?raw=true" alt="BELE" width="500" height="200"/><br>
+
+
+NOTA: Non confondere il **numero** del bit con il **valore** contenuto nel bit, i quadrati blu rappresentano il valore, ma a noi interessa la sequenza numerica dei bit.
