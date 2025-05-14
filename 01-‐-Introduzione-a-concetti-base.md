@@ -88,6 +88,16 @@ ha spostato i primi 2 bit a cascata in A partendo da sinistra.
 
 L’operazione può essere combinata con le operazioni bitwise precedenti per effettuare operazioni di toggle, pulizia o settaggio di bit specifici.
 
+Esempio:
+
+- A: `0000`
+- B: `0101`
+
+  - A = A | (B << 2) = `0100`
+
+  - `B << 2` ha generato una sequenza binaria di tipo `0100` ovvero `4`. 
+  -  `A` ha effettuato l'OR con la sequenza binaria generata dall'altro shift.
+
 
 ## Bitwise RIGHT SHIFT (>>)
 
