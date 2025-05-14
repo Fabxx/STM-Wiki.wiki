@@ -77,14 +77,14 @@ Viene usata per cambiare lo stato di un bit, come un pulsante che mantiene il su
 
 ## Bitwise LEFT SHIFT (<<)
 
-Viene usato per spostare i bit di una sequenza binaria.
+Viene usato per spostare i bit di una sequenza binaria, aggiungendo `n` zeri.
 
 - A: `0101`
-- B: `0001`
+- B: `2`
 
-  - A << B = `1010`
+  - A << B = `0100`
 
-ha spostato di 1 a cascata i bit in A partendo da sinistra, e riempie i bit vuoti con 0. 
+ha spostato i primi 2 bit a cascata in A partendo da sinistra.
 
 L’operazione può essere combinata con le operazioni bitwise precedenti per effettuare operazioni di toggle, pulizia o settaggio di bit specifici.
 
@@ -101,7 +101,7 @@ Esempio:
   
   - ((a >> b) & 0xF)
 
-In questo caso voglio preservare i bit di F, quindi li sposto verso l'LSB e testo quei bit con una bitmask che corrisponda esattamente ai bit da preservare.
+Sposto i bit di 4 posizioni partendo da destra verso l'LSB, poi testo quei bit con una bitmask che corrisponda esattamente ai bit da preservare.
 
 
 # Big-Endian vs Little-Endian
