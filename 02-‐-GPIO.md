@@ -57,6 +57,27 @@ Osserva la **Memory Map** nel reference manual, il blocco di indirizzi è il seg
 - La **U** negli indirizzi sta per **unsigned**, gli indirizzi non hanno numeri negativi, ma solo positivi senza segno.
 
 
+Adesso dobbiamo mappare il registro RCC specifico che ci serve per attivare il clock sul bus AHB1.
+
+Nella sezione **6.RCC Registers** ci servirà il registro **AHB1ENR** per attivare il clock:
+
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/assets/GPIO/AHB1ENR.png?raw=true" alt="AHB1" width="600" height="300"/>
+
+Mappiamolo come segue:
+
+```c
+#define AHB1ENR (RCC + 0x30U)
+```
+
+Bene, abbiamo i registri essenziali per ora. Adesso dobbiamo creare una **struct** che contenga tutti i registri a 32 bit.
+
+NOTA: L'ordine di scrittura delle variabili deve combaciare esattamente con l'ordine dei registri in base agli offset.
+
+```c
+typedef struct {
+
+} RCC_Regs_t;
+
 
 ## Configurazione pin
 
