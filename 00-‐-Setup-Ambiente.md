@@ -39,3 +39,5 @@
 - [Schemi STMF407G-DISC1](https://www.st.com/resource/en/schematic_pack/mb997-f407vgt6-e01_schematic.pdf)
 
 - [User Manual](https://www.st.com/resource/en/user_manual/um1472-discovery-kit-with-stm32f407vg-mcu-stmicroelectronics.pdf)
+
+- [ElectroDoc](https://electrodoc.it/)
