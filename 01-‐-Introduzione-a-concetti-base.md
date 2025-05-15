@@ -147,3 +147,13 @@ Per farla breve, nelle oprazioni di shifting inseriamo dei numeri per spostare i
 NOTA: Non confondere il **numero** del bit con il **valore** contenuto nel bit, i quadrati blu rappresentano il valore, ma a noi interessa la sequenza numerica dei bit.
 
 Tuttavia, durante le operazioni non dobbiamo preoccuparci del valore di per se ma dell'orientamento impostato delle operazioni di shifting.
+
+## Byte Esadecimale vs Byte Decimale
+
+- Un **Byte Hex** è rappresentato da **due** cifre in esadecimale.
+
+  - Una singola cifra **hex** pesa 4 bit, perciò in memoria per rappresentare un byte si accoppiano 2 cifre.
+
+- Un byte **decimale** è rappresentato da 1 sola cifra
+
+  - Questo perché una singola cifra pesa già **8 bit**, ovvero 1 byte.
