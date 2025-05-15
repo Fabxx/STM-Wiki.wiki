@@ -77,6 +77,7 @@ NOTA: L'ordine di scrittura delle variabili deve combaciare esattamente con l'or
 typedef struct {
 
 } RCC_Regs_t;
+```
 
 
 ## Configurazione pin
