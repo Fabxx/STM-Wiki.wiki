@@ -20,10 +20,41 @@ I pin GPIO dispongono di:
 Per poter configurare i registri GPIO e di conseguenza i PIN, dobbiamo prima attivare il **clock** interno, poiché nel caso della nostra scheda, non ha un'attivazione interna di default.
 
 
+## Prassi da seguire per mappare la memoria
+
+- Individua l'indirizzo di memoria base del **BUS** su cui si trovano i registri
+
+- Mappa l'indirizzo di memoria base del BUS
+
+- Mappa la memoria dei **registri** ai loro rispettivi offset
+
+- Scrivi le **operazioni** per operare sui registri
+
+
+
 ## Configurazione Clock
 
 Qui abbiamo bisogno del **Reset Clock Control Register** (RCC), un registro dedicato alle configurazioni del clock per i vari componenti.
 
+il registro è mappato sul BUS **AHB1**, perciò nel nostro file header definiremo la memoria come segue:
+
+```c
+#define AHB1_BASE 0x40020000U
+
+#define RCC (AHB1_BASE + 0x3800)
+```
+
+Osserva la **Memory Map** nel reference manual, il blocco di indirizzi è il seguente:
+
+<img src="https://github.com/Fabxx/STM-Wiki/blob/main/Introduction/assets/GPIO/AHB1.png?raw=true" alt="AHB1" width="300" height="300"/>
+
+- Il BUS **AHB1** inizia sull'indirizzo di memoria della porta GPIO **A**
+
+- I registri RCC che ci servono hanno un offset di **3800** rispetto all'indirizzo base
+
+  - Offset significa il **la distanza tra il punto iniziale e il punto di arrivo**
+
+- La **U** negli indirizzi sta per **unsigned**, gli indirizzi non hanno numeri negativi, ma solo positivi senza segno.
 
 
 
