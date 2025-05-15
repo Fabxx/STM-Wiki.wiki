@@ -153,6 +153,8 @@ Tuttavia, durante le operazioni non dobbiamo preoccuparci del valore di per se m
 - Un **Byte Hex** è rappresentato da **due** cifre in esadecimale.
 
   - Una singola cifra **hex** pesa 4 bit, perciò in memoria per rappresentare un byte si accoppiano 2 cifre.
+  - Ad esempio per calcolare la lunghezza di un indirizzo la formula è la seguente:
+  - **N cifre hex x peso della singola cifra**: 0x11 FF 44 88 sono 8 cifre in hex, ciascuna con un peso di 4 bit, quindi: **8x4 = 32 bit**
 
 - Un byte **decimale** è rappresentato da 1 sola cifra
 
