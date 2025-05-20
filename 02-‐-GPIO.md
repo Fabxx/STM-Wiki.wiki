@@ -150,3 +150,13 @@ void GPIO_clk(pincfg_t *pPin, RCC_regs_t *pRcc, bool flag) {
 ```
 
 La funzione sposta `1` o `0` all'interno del bit scelto nei registri scelti.
+
+
+```c
+ void GPIO_reset(pincfg_t *pPin, RCC_regs_t *pRcc) {
+    pRcc->AHB1RSTR |=  (0x1 << pPin->PinPort);
+    pRcc->AHB1RSTR &= ~(0x1 << pPin->PinPort);
+ }
+```
+
+Questa funzione riporta tutti i bit dei registri GPIO allo stato originale.
