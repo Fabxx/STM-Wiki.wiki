@@ -71,13 +71,33 @@ Mappiamolo come segue:
 
 Bene, abbiamo i registri essenziali per ora. Adesso dobbiamo creare una **struct** che contenga tutti i registri a 32 bit.
 
+Definiamo un tipo personalizzato per rendere il codice meno verboso,
+
 NOTA: L'ordine di scrittura delle variabili deve combaciare esattamente con l'ordine dei registri in base agli offset.
 
 ```c
-typedef struct {
+typedef volatile uint32_t vu32_t;
 
-} RCC_Regs_t;
+typedef struct {
+	vu32_t CR;
+	vu32_t PLLCFGR;
+	vu32_t CFGR;
+	vu32_t CIR;
+	vu32_t AHB1RSTR;
+	vu32_t AHB2RSTR;
+	vu32_t AHB3RSTR;
+	vu32_t RESERVED_1;
+	vu32_t APB1RSTR;
+	vu32_t APB2RSTR;
+	vu32_t RESERVED_2;
+	vu32_t RESERVED_3;
+	vu32_t AHB1ENR;
+	vu32_t AHB2ENR;
+	vu32_t AHB3ENR;
+} RCC_regs_t;
 ```
+
+I registri sono sempre `volatile` poiché le operazioni su di essi non devono mai essere ottimizzate dal compilatore.
 
 
 ## Configurazione pin
