@@ -100,7 +100,53 @@ typedef struct {
 I registri sono sempre `volatile` poiché le operazioni su di essi non devono mai essere ottimizzate dal compilatore.
 
 
+Ora creiamo una funzione per attivare o disattivare il clock:
+
+
 ## Configurazione pin
 
+Creiamo una struct che contenga le configurazioni del nostro pin,  da inserire poi nei registri GPIO:
+
+```c
+typedef struct {
+	uint8_t PinPort;
+	uint8_t PinNumber;
+	uint8_t PinMode;
+	uint8_t PinSpeed;
+	uint8_t PinPuPdControl;
+	uint8_t PinOPType;
+	uint8_t PinAltFunMode;
+} pincfg_t;
+```
+
+Poi, creiamo una struct che rappresenti i registri GPIO
+```c
+typedef struct {
+	vu32_t MODER;			 // GPIO PORT MODE REGISTER Offset 0x0
+	vu32_t OTYPER;			 // GPIO OUTPUT TYPE REGISTER Offset 0x4
+	vu32_t OSPEEDR;			 // GPIO OUTPUT SPEED REGISTER Offset 0x8
+	vu32_t PUPDR;			 // GPIO PULL-UP/DOWN REGISTER Offset 0xC
+	vu32_t IDR;   			 // GPIO INPUT DATA REGISTER Offset 0x10 (READ ONLY)
+	vu32_t ODR;		         // GPIO OUTPUT DATA REGISTER Offset 0x14
+	vu32_t BSSR;			 // GPIO BIT SET/RESET REGISTER Offset 0x18
+	vu32_t LCKR;                     // GPIO PORT CONFIG LOCK REGISTER Offset 0x1C
+	vu32_t AFRL;		         // ALTERNATE FUNCTION LOW REGISTER Offset  0x20 (PIN 0-7)
+	vu32_t AFRH;                     // ALTERNATE FUNCTION HIGH REGISTER Offset  0x24 (PIN 8-15)
+} GPIO_regs_t;
+```
 
 ## Configurazione registri
+
+Adesso possiamo scrivere le funzioni che configureranno i nostri registri.
+
+```c
+void GPIO_clk(pincfg_t *pPin, RCC_regs_t *pRcc, bool flag) {
+   if (flag) {
+      pRcc->AHB1ENR |= (0x1 << pPin->PinPort);
+   } else {
+       pRcc->AHB1ENR &= ~(0x1 << pPin->PinPort);
+   } 
+}
+```
+
+La funzione sposta `1` o `0` all'interno del bit scelto nei registri scelti.
